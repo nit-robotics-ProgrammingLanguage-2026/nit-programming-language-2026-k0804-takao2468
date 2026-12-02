@@ -1,3 +1,36 @@
 #include <stdio.h>
-void g(int *p,int *q){int t=*p,r=0;while(t>0){r=(r<<1)|(t&1);t>>=1;}*q=r;}
-int main(void){int n,m;scanf("%d",&n);if(n<=0){printf("NG");return 0;}g(&n,&m);printf("%d,%d",n,m);return 0;}
+
+/* 2進数のビット列を逆順に変換する */
+void reverse_bits(int *inputValue, int *resultValue)
+{
+    int work = *inputValue;
+    int reversed = 0;
+
+    while (work > 0)
+    {
+        reversed = (reversed << 1) | (work & 1);
+        work >>= 1;
+    }
+
+    *resultValue = reversed;
+}
+
+int main(void)
+{
+    int inputNumber;
+    int reversedNumber;
+
+    scanf("%d", &inputNumber);
+
+    if (inputNumber <= 0)
+    {
+        printf("NG");
+        return 0;
+    }
+
+    reverse_bits(&inputNumber, &reversedNumber);
+
+    printf("%d,%d", inputNumber, reversedNumber);
+
+    return 0;
+}
